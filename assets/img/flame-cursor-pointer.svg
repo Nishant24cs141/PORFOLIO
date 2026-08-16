@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <!-- Fire Gradients -->
+    <radialGradient id="handFireBg" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffea00" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#ff5500" stop-opacity="0.85"/>
+      <stop offset="75%" stop-color="#cc0000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#330000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="handFlameOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0044"/>
+      <stop offset="50%" stop-color="#ff4400"/>
+      <stop offset="100%" stop-color="#880000"/>
+    </linearGradient>
+
+    <linearGradient id="handFlameMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#ffea00"/>
+      <stop offset="75%" stop-color="#ff6600"/>
+      <stop offset="100%" stop-color="#ff0000"/>
+    </linearGradient>
+
+    <!-- Metallic Hand Gradients -->
+    <linearGradient id="hand3DBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#e0e0e0"/>
+      <stop offset="100%" stop-color="#999999"/>
+    </linearGradient>
+
+    <linearGradient id="handFaceMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a4a4a"/>
+      <stop offset="50%" stop-color="#2a2a2a"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+
+    <linearGradient id="handHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="metallicHandGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feComponentTransfer in="blur" result="brightBlur">
+        <feFuncA type="linear" slope="1.5"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="brightBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#metallicHandGlow)">
+    <!-- Background Fire Aura -->
+    <circle cx="22" cy="22" r="22" fill="url(#handFireBg)"/>
+
+    <!-- Outer Wild Flames Licking Back -->
+    <path d="M12 2 C6 -2 0 6 4 14 C-2 20 0 30 8 36 C4 42 12 48 20 46 C28 48 38 42 40 34 C46 28 44 18 38 12 C34 4 24 0 16 4 Z" fill="url(#handFlameOuter)"/>
+    
+    <!-- Mid Fiery Yellow/Orange Flames -->
+    <path d="M14 4 C9 1 3 8 7 15 C1 21 3 29 10 34 C6 39 14 44 21 42 C28 44 35 39 37 32 C42 27 40 18 35 13 C31 6 22 2 15 6 Z" fill="url(#handFlameMid)"/>
+
+    <!-- Trailing Embers Tail -->
+    <path d="M26 38 C32 44 38 48 32 50 C28 48 26 44 22 40 Z" fill="url(#handFlameOuter)"/>
+
+    <!-- 3D METALLIC HAND POINTER -->
+    <!-- Hotspot at Tip: (15, 2) -->
+    <!-- 1. Outer Bold 3D White Bevel Base -->
+    <path d="M15 2 C18 2 21 5 21 10 L21 20 C23 18 28 18 30 21 C33 20 37 21 37 25 C39 25 41 28 40 32 C38 38 33 44 25 44 C16 44 10 37 10 28 L10 15 C9 9 12 2 15 2 Z" fill="url(#hand3DBevel)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+    
+    <!-- 2. 3D Side Depth Shadow -->
+    <path d="M37 25 C39 25 41 28 40 32 C38 38 33 44 25 44 C23 44 20 43 18 41 C24 41 31 37 34 32 C35 29 34 26 33 24 L37 25 Z" fill="#151515" opacity="0.8"/>
+
+    <!-- 3. Inner Dark Metallic Face -->
+    <path d="M15 5 C17 5 18 7 18 11 L18 22 L24 22 C26 22 27 24 26 26 L26 27 L32 27 C34 27 34 29 33 31 C32 35 28 40 22 40 C15 40 13 34 13 27 L13 14 C13 9 13.5 5 15 5 Z" fill="url(#handFaceMetal)"/>
+
+    <!-- 4. Glossy Highlight -->
+    <path d="M15 5 C17 5 18 7 18 11 L18 22 C16 22 13 20 13 14 L13 14 C13 9 13.5 5 15 5 Z" fill="url(#handHighlight)"/>
+
+    <!-- Fire Ember Sparks -->
+    <circle cx="6" cy="10" r="1.4" fill="#ffffff"/>
+    <circle cx="4" cy="22" r="1.2" fill="#ffea00"/>
+    <circle cx="42" cy="38" r="1.5" fill="#ff6600"/>
+    <circle cx="34" cy="46" r="1" fill="#ff0044"/>
+  </g>
+</svg>
