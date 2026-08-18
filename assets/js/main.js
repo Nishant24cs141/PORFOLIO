@@ -179,64 +179,27 @@ const contactForm = document.getElementById('contact-form');
 const contactToast = document.getElementById('contact-toast');
 
 if(contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
+    contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
         
-        const submitBtn = document.getElementById('contact-submit-btn');
-        const originalBtnHTML = submitBtn ? submitBtn.innerHTML : 'Send Message';
-        if(submitBtn) {
-            submitBtn.innerHTML = 'Sending... <i class="ri-loader-4-line ri-spin"></i>';
-            submitBtn.disabled = true;
+        const name = document.getElementById('contact-name')?.value || 'Visitor';
+        const email = document.getElementById('contact-email')?.value || '';
+        const message = document.getElementById('contact-message')?.value || '';
+
+        const mailtoUrl = `mailto:nishantjayaraman2006@gmail.com?subject=${encodeURIComponent('Portfolio Contact from ' + name)}&body=${encodeURIComponent('Sender Name: ' + name + '\nSender Email: ' + email + '\n\nMessage:\n' + message)}`;
+        window.open(mailtoUrl, '_blank');
+
+        if(contactToast) {
+            contactToast.style.background = 'rgba(46, 213, 115, 0.95)';
+            contactToast.style.color = '#fff';
+            contactToast.innerHTML = '<i class="ri-mail-send-fill"></i> Opening email client to send message...';
+            contactToast.classList.add('show-toast');
         }
+        contactForm.reset();
 
-        const formData = new FormData(contactForm);
-        const name = formData.get('name') || document.getElementById('contact-name')?.value || 'Visitor';
-        const email = formData.get('email') || document.getElementById('contact-email')?.value || '';
-        const message = formData.get('message') || document.getElementById('contact-message')?.value || '';
-
-        try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                body: formData
-            });
-
-            const data = await response.json();
-
-            if (data.success) {
-                if(contactToast) {
-                    contactToast.style.background = 'rgba(46, 213, 115, 0.95)';
-                    contactToast.style.color = '#fff';
-                    contactToast.innerHTML = '<i class="ri-checkbox-circle-fill"></i> Message sent successfully to nishantjayaraman2006@gmail.com!';
-                    contactToast.classList.add('show-toast');
-                }
-                contactForm.reset();
-            } else {
-                throw new Error(data.message || 'Web3Forms key required');
-            }
-        } catch (err) {
-            console.log('Web3Forms dispatch fallback to mailto:', err);
-            
-            // Fallback: Open mail client directly to email nishantjayaraman2006@gmail.com
-            const mailtoUrl = `mailto:nishantjayaraman2006@gmail.com?subject=${encodeURIComponent('Portfolio Contact from ' + name)}&body=${encodeURIComponent('Sender Name: ' + name + '\nSender Email: ' + email + '\n\nMessage:\n' + message)}`;
-            window.open(mailtoUrl, '_blank');
-
-            if(contactToast) {
-                contactToast.style.background = 'rgba(124, 77, 255, 0.95)';
-                contactToast.style.color = '#fff';
-                contactToast.innerHTML = '<i class="ri-mail-send-fill"></i> Opening email client to send message to nishantjayaraman2006@gmail.com...';
-                contactToast.classList.add('show-toast');
-            }
-            contactForm.reset();
-        } finally {
-            if(submitBtn) {
-                submitBtn.innerHTML = originalBtnHTML;
-                submitBtn.disabled = false;
-            }
-
-            setTimeout(() => {
-                if(contactToast) contactToast.classList.remove('show-toast');
-            }, 6000);
-        }
+        setTimeout(() => {
+            if(contactToast) contactToast.classList.remove('show-toast');
+        }, 5000);
     });
 }
 
